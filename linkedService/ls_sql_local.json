@@ -1,0 +1,21 @@
+{
+	"name": "ls_sql_local",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "SqlServer",
+		"typeProperties": {
+			"server": "IN00811,1433",
+			"database": "RetailSourceDB",
+			"encrypt": "optional",
+			"trustServerCertificate": false,
+			"authenticationType": "SQL",
+			"userName": "admin1",
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiJhOGJhY2JhYS1hN2E3LTRhYmEtYTlhMi1mODU3NzQyMTIwN2UiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+		},
+		"connectVia": {
+			"referenceName": "SHIR-RETAIL-LOCAL",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

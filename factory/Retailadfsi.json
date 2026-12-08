@@ -1,0 +1,16 @@
+{
+	"name": "Retailadfsi",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "8a06fd74-9999-4f5f-9440-88011845b892",
+		"tenantId": "3e67b4d4-f5c0-46f0-85ad-bc4433093420"
+	}
+}
