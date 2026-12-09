@@ -183,7 +183,7 @@
 														"type": "DatasetReference",
 														"parameters": {
 															"directory": {
-																"value": "@item().SourceName",
+																"value": "@item().SourceTable",
 																"type": "Expression"
 															},
 															"file": {
@@ -222,12 +222,47 @@
 															"type": "JsonReadSettings"
 														}
 													},
+													"sink": {
+														"type": "JsonSink",
+														"storeSettings": {
+															"type": "AzureBlobFSWriteSettings"
+														},
+														"formatSettings": {
+															"type": "JsonWriteSettings"
+														}
+													},
 													"enableStaging": false
 												},
 												"inputs": [
 													{
 														"referenceName": "DS_REST_JSON",
-														"type": "DatasetReference"
+														"type": "DatasetReference",
+														"parameters": {
+															"baseURL": {
+																"value": "@item().BaseURL",
+																"type": "Expression"
+															},
+															"relativeURL": {
+																"value": "@item().RelativeURL",
+																"type": "Expression"
+															}
+														}
+													}
+												],
+												"outputs": [
+													{
+														"referenceName": "DS_ADLS_JSON",
+														"type": "DatasetReference",
+														"parameters": {
+															"Directory": {
+																"value": "@item().SourceTable",
+																"type": "Expression"
+															},
+															"FileName": {
+																"value": "@item().FileName",
+																"type": "Expression"
+															}
+														}
 													}
 												]
 											}
