@@ -1,13 +1,19 @@
 {
 	"name": "LS_HTTP_GITHUB",
-	"type": "Microsoft.DataFactory/factories/linkedservices",
 	"properties": {
+		"parameters": {
+			"baseurl": {
+				"type": "string",
+				"defaultValue": "https://raw.githubusercontent.com/"
+			}
+		},
 		"annotations": [],
 		"type": "HttpServer",
 		"typeProperties": {
-			"url": "https://raw.githubusercontent.com/",
+			"url": "@{linkedService().baseurl}",
 			"enableServerCertificateValidation": true,
 			"authenticationType": "Anonymous"
 		}
-	}
+	},
+	"type": "Microsoft.DataFactory/factories/linkedservices"
 }
