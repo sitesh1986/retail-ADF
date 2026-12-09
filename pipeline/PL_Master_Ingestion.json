@@ -381,7 +381,7 @@
 							"typeProperties": {
 								"variableName": "tablename",
 								"value": {
-									"value": "@item().SourceObject",
+									"value": "@item().SourceTable",
 									"type": "Expression"
 								}
 							}
