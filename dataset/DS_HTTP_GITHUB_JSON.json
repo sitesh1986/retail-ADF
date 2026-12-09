@@ -8,6 +8,9 @@
 		"parameters": {
 			"RelativeUrl": {
 				"type": "string"
+			},
+			"baseUrl": {
+				"type": "string"
 			}
 		},
 		"annotations": [],

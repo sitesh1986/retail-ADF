@@ -74,7 +74,7 @@
 								},
 								"cases": [
 									{
-										"value": "SQL",
+										"value": "SQLSERVER",
 										"activities": [
 											{
 												"name": "Copy_SQL",
@@ -135,7 +135,7 @@
 														"type": "DatasetReference",
 														"parameters": {
 															"directory": {
-																"value": "@item().SourceName",
+																"value": "@item().SourceTable",
 																"type": "Expression"
 															},
 															"file": {
@@ -149,7 +149,7 @@
 										]
 									},
 									{
-										"value": "HTTP",
+										"value": "GITHUB",
 										"activities": [
 											{
 												"name": "Copy_GitHub_Customers_To_Bronze",
@@ -222,7 +222,14 @@
 						{
 							"name": "Set Schema",
 							"type": "SetVariable",
-							"dependsOn": [],
+							"dependsOn": [
+								{
+									"activity": "SP_Start_Ingestion_Audit",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
 							"policy": {
 								"secureOutput": false,
 								"secureInput": false
@@ -239,7 +246,14 @@
 						{
 							"name": "Set Table",
 							"type": "SetVariable",
-							"dependsOn": [],
+							"dependsOn": [
+								{
+									"activity": "SP_Start_Ingestion_Audit",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
 							"policy": {
 								"secureOutput": false,
 								"secureInput": false
@@ -251,6 +265,70 @@
 									"value": "@item().SourceObject",
 									"type": "Expression"
 								}
+							}
+						},
+						{
+							"name": "SP_Start_Ingestion_Audit",
+							"type": "SqlServerStoredProcedure",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"storedProcedureName": "[dbo].[usp_StartIngestionAudit]",
+								"storedProcedureParameters": {
+									"PipelineRunID": {
+										"value": {
+											"value": "@pipeline().RunId",
+											"type": "Expression"
+										},
+										"type": "String"
+									},
+									"PipelineName": {
+										"value": {
+											"value": "@pipeline().Pipeline",
+											"type": "Expression"
+										},
+										"type": "String"
+									},
+									"MetadataID": {
+										"value": {
+											"value": "@item().MetadataID",
+											"type": "Expression"
+										},
+										"type": "Int64"
+									},
+									"SourceType": {
+										"value": {
+											"value": "@item().SourceType",
+											"type": "Expression"
+										},
+										"type": "String"
+									},
+									"SourceTable": {
+										"value": {
+											"value": "@item().SourceTable",
+											"type": "Expression"
+										},
+										"type": "String"
+									},
+									"TargetFileName": {
+										"value": {
+											"value": "@item().TargetFileName",
+											"type": "Expression"
+										},
+										"type": "String"
+									}
+								}
+							},
+							"linkedServiceName": {
+								"referenceName": "ls_sql_local",
+								"type": "LinkedServiceReference"
 							}
 						}
 					]
