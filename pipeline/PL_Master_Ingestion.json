@@ -193,6 +193,10 @@
 															"RelativeUrl": {
 																"value": "@item().RelativeUrl",
 																"type": "Expression"
+															},
+															"baseUrl": {
+																"value": "@item().BaseURL",
+																"type": "Expression"
 															}
 														}
 													}
