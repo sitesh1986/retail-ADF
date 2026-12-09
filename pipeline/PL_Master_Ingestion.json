@@ -412,7 +412,8 @@
 												"value": {
 													"value": "@pipeline().RunId",
 													"type": "Expression"
-												}
+												},
+												"direction": "Input"
 											},
 											{
 												"name": "PipelineName",
@@ -420,7 +421,8 @@
 												"value": {
 													"value": "@pipeline().Pipeline",
 													"type": "Expression"
-												}
+												},
+												"direction": "Input"
 											},
 											{
 												"name": "MetadataID",
@@ -428,7 +430,8 @@
 												"value": {
 													"value": "@item().MetadataID",
 													"type": "Expression"
-												}
+												},
+												"direction": "Input"
 											},
 											{
 												"name": "SourceType",
@@ -436,7 +439,8 @@
 												"value": {
 													"value": "@item().SourceType",
 													"type": "Expression"
-												}
+												},
+												"direction": "Input"
 											},
 											{
 												"name": "SourceTable",
@@ -444,7 +448,8 @@
 												"value": {
 													"value": "@item().SourceTable",
 													"type": "Expression"
-												}
+												},
+												"direction": "Input"
 											},
 											{
 												"name": "TargetFileName",
@@ -452,7 +457,8 @@
 												"value": {
 													"value": "@item().FileName",
 													"type": "Expression"
-												}
+												},
+												"direction": "Input"
 											}
 										],
 										"type": "Query",
