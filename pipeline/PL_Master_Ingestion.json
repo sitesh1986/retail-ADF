@@ -159,78 +159,11 @@
 										"value": "GITHUB",
 										"activities": [
 											{
-												"name": "Copy_GitHub_Customers_To_Bronze",
-												"type": "Copy",
-												"dependsOn": [],
-												"policy": {
-													"timeout": "0.12:00:00",
-													"retry": 0,
-													"retryIntervalInSeconds": 30,
-													"secureOutput": false,
-													"secureInput": false
-												},
-												"userProperties": [],
-												"typeProperties": {
-													"source": {
-														"type": "JsonSource",
-														"storeSettings": {
-															"type": "HttpReadSettings",
-															"requestMethod": "GET"
-														},
-														"formatSettings": {
-															"type": "JsonReadSettings"
-														}
-													},
-													"sink": {
-														"type": "ParquetSink",
-														"storeSettings": {
-															"type": "AzureBlobFSWriteSettings"
-														},
-														"formatSettings": {
-															"type": "ParquetWriteSettings"
-														}
-													},
-													"enableStaging": false
-												},
-												"inputs": [
-													{
-														"referenceName": "DS_HTTP_GITHUB_JSON",
-														"type": "DatasetReference",
-														"parameters": {
-															"RelativeUrl": {
-																"value": "@item().RelativeUrl",
-																"type": "Expression"
-															},
-															"baseUrl": {
-																"value": "@item().BaseURL",
-																"type": "Expression"
-															}
-														}
-													}
-												],
-												"outputs": [
-													{
-														"referenceName": "DS_ADLS",
-														"type": "DatasetReference",
-														"parameters": {
-															"directory": {
-																"value": "@item().SourceTable",
-																"type": "Expression"
-															},
-															"file": {
-																"value": "@item().FileName",
-																"type": "Expression"
-															}
-														}
-													}
-												]
-											},
-											{
 												"name": "SP_End_Ingestion_Audit_Github",
 												"type": "SqlServerStoredProcedure",
 												"dependsOn": [
 													{
-														"activity": "Copy_GitHub_Customers_To_Bronze",
+														"activity": "Execute_GitHUB",
 														"dependencyConditions": [
 															"Succeeded"
 														]
@@ -270,6 +203,40 @@
 												"linkedServiceName": {
 													"referenceName": "ls_sql_local",
 													"type": "LinkedServiceReference"
+												}
+											},
+											{
+												"name": "Execute_GitHUB",
+												"type": "ExecutePipeline",
+												"dependsOn": [],
+												"policy": {
+													"secureInput": false
+												},
+												"userProperties": [],
+												"typeProperties": {
+													"pipeline": {
+														"referenceName": "pl_Copy_GITHUB",
+														"type": "PipelineReference"
+													},
+													"waitOnCompletion": true,
+													"parameters": {
+														"relativeURL": {
+															"value": "@item().RelativeUrl",
+															"type": "Expression"
+														},
+														"baseURL": {
+															"value": "@item().BaseURL",
+															"type": "Expression"
+														},
+														"directory": {
+															"value": "@item().TargetFolder",
+															"type": "Expression"
+														},
+														"file": {
+															"value": "@item().FileName",
+															"type": "Expression"
+														}
+													}
 												}
 											}
 										]
