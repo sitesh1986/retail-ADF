@@ -77,7 +77,7 @@
 										"value": "SQLSERVER",
 										"activities": [
 											{
-												"name": "SP_End_Ingestion_Audit_copy",
+												"name": "SP_End_Ingestion_Audit_SQL",
 												"type": "SqlServerStoredProcedure",
 												"dependsOn": [
 													{
@@ -159,53 +159,6 @@
 										"value": "GITHUB",
 										"activities": [
 											{
-												"name": "SP_End_Ingestion_Audit_Github",
-												"type": "SqlServerStoredProcedure",
-												"dependsOn": [
-													{
-														"activity": "Execute_GitHUB",
-														"dependencyConditions": [
-															"Succeeded"
-														]
-													}
-												],
-												"policy": {
-													"timeout": "0.12:00:00",
-													"retry": 0,
-													"retryIntervalInSeconds": 30,
-													"secureOutput": false,
-													"secureInput": false
-												},
-												"userProperties": [],
-												"typeProperties": {
-													"storedProcedureName": "[dbo].[usp_EndIngestionAudit]",
-													"storedProcedureParameters": {
-														"AuditID": {
-															"value": {
-																"value": "@activity('SP_Start_Ingestion_Audit').output.resultSets[0].rows[0].AuditID",
-																"type": "Expression"
-															},
-															"type": "Int32"
-														},
-														"Status": {
-															"value": "SUCCESS",
-															"type": "String"
-														},
-														"RowsCopied": {
-															"value": {
-																"value": "@activity('Copy_SQL').output.rowsCopied",
-																"type": "Expression"
-															},
-															"type": "Int32"
-														}
-													}
-												},
-												"linkedServiceName": {
-													"referenceName": "ls_sql_local",
-													"type": "LinkedServiceReference"
-												}
-											},
-											{
 												"name": "Execute_GitHUB",
 												"type": "ExecutePipeline",
 												"dependsOn": [],
@@ -245,71 +198,38 @@
 										"value": "REST_API",
 										"activities": [
 											{
-												"name": "Copy_REST_API_To_ADLS",
-												"type": "Copy",
+												"name": "Execute RestAPI",
+												"type": "ExecutePipeline",
 												"dependsOn": [],
 												"policy": {
-													"timeout": "0.12:00:00",
-													"retry": 0,
-													"retryIntervalInSeconds": 30,
-													"secureOutput": false,
 													"secureInput": false
 												},
 												"userProperties": [],
 												"typeProperties": {
-													"source": {
-														"type": "JsonSource",
-														"storeSettings": {
-															"type": "HttpReadSettings",
-															"requestMethod": "GET"
-														},
-														"formatSettings": {
-															"type": "JsonReadSettings"
-														}
+													"pipeline": {
+														"referenceName": "pl_Copy_RestAPI",
+														"type": "PipelineReference"
 													},
-													"sink": {
-														"type": "JsonSink",
-														"storeSettings": {
-															"type": "AzureBlobFSWriteSettings"
+													"waitOnCompletion": true,
+													"parameters": {
+														"baseURL": {
+															"value": "@item().BaseURL",
+															"type": "Expression"
 														},
-														"formatSettings": {
-															"type": "JsonWriteSettings"
-														}
-													},
-													"enableStaging": false
-												},
-												"inputs": [
-													{
-														"referenceName": "DS_REST_JSON",
-														"type": "DatasetReference",
-														"parameters": {
-															"baseURL": {
-																"value": "@item().BaseURL",
-																"type": "Expression"
-															},
-															"relativeURL": {
-																"value": "@item().RelativeURL",
-																"type": "Expression"
-															}
+														"relativeURL": {
+															"value": "@item().RelativeURL",
+															"type": "Expression"
+														},
+														"directory": {
+															"value": "@item().TargetFolder",
+															"type": "Expression"
+														},
+														"file": {
+															"value": "@item().FileName",
+															"type": "Expression"
 														}
 													}
-												],
-												"outputs": [
-													{
-														"referenceName": "DS_ADLS_JSON",
-														"type": "DatasetReference",
-														"parameters": {
-															"Directory": {
-																"value": "@item().SourceTable",
-																"type": "Expression"
-															},
-															"FileName": {
-																"value": "@item().FileName",
-																"type": "Expression"
-															}
-														}
-													}
-												]
+												}
 											}
 										]
 									}
