@@ -77,54 +77,7 @@
 										"value": "SQLSERVER",
 										"activities": [
 											{
-												"name": "SP_End_Ingestion_Audit_SQL",
-												"type": "SqlServerStoredProcedure",
-												"dependsOn": [
-													{
-														"activity": "Execute Pipeline1",
-														"dependencyConditions": [
-															"Succeeded"
-														]
-													}
-												],
-												"policy": {
-													"timeout": "0.12:00:00",
-													"retry": 0,
-													"retryIntervalInSeconds": 30,
-													"secureOutput": false,
-													"secureInput": false
-												},
-												"userProperties": [],
-												"typeProperties": {
-													"storedProcedureName": "[dbo].[usp_EndIngestionAudit]",
-													"storedProcedureParameters": {
-														"AuditID": {
-															"value": {
-																"value": "@activity('SP_Start_Ingestion_Audit').output.resultSets[0].rows[0].AuditID",
-																"type": "Expression"
-															},
-															"type": "Int32"
-														},
-														"Status": {
-															"value": "SUCCESS",
-															"type": "String"
-														},
-														"RowsCopied": {
-															"value": {
-																"value": "@activity('Copy_SQL').output.rowsCopied",
-																"type": "Expression"
-															},
-															"type": "Int32"
-														}
-													}
-												},
-												"linkedServiceName": {
-													"referenceName": "ls_sql_local",
-													"type": "LinkedServiceReference"
-												}
-											},
-											{
-												"name": "Execute Pipeline1",
+												"name": "Execute SQL",
 												"type": "ExecutePipeline",
 												"dependsOn": [],
 												"policy": {
@@ -148,6 +101,10 @@
 														},
 														"file": {
 															"value": "@item().fileName",
+															"type": "Expression"
+														},
+														"auditID": {
+															"value": "@activity('SP_Start_Ingestion_Audit').output.resultSets[0].rows[0].AuditID",
 															"type": "Expression"
 														}
 													}
