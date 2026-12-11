@@ -5,7 +5,10 @@
 			"referenceName": "LS_HTTP_RESTAPI",
 			"type": "LinkedServiceReference",
 			"parameters": {
-				"baseurl": "https://fakestoreapi.com"
+				"baseurl": {
+					"value": "@dataset().baseURL",
+					"type": "Expression"
+				}
 			}
 		},
 		"parameters": {
@@ -20,7 +23,11 @@
 		"type": "Json",
 		"typeProperties": {
 			"location": {
-				"type": "HttpServerLocation"
+				"type": "HttpServerLocation",
+				"relativeUrl": {
+					"value": "@dataset().relativeURL",
+					"type": "Expression"
+				}
 			}
 		},
 		"schema": {}
